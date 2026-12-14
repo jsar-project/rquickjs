@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added optional per-runtime clock and time zone callbacks via `Runtime::set_host_hooks` and `AsyncRuntime::set_host_hooks`.
 - Added `Ctx::continuation_preserved_embedder_data` and `Ctx::set_continuation_preserved_embedder_data` to carry a host value across Promise reactions and queued jobs.
 - Added `#[qjs(prop)]` method attribute to declare a JS data property on a class prototype.
   Unlike `#[qjs(get)]`, which generates an accessor and requires a `FromJs<Self>` receiver,

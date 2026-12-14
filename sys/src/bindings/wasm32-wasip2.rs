@@ -287,6 +287,35 @@ unsafe extern "C" {
 unsafe extern "C" {
     pub fn JS_SetRuntimeOpaque(rt: *mut JSRuntime, opaque: *mut ::core::ffi::c_void);
 }
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct JSHostHooks {
+    pub date_now_us:
+        ::core::option::Option<unsafe extern "C" fn(opaque: *mut ::core::ffi::c_void) -> i64>,
+    pub hrtime_ns:
+        ::core::option::Option<unsafe extern "C" fn(opaque: *mut ::core::ffi::c_void) -> u64>,
+    pub timezone_offset_seconds: ::core::option::Option<
+        unsafe extern "C" fn(opaque: *mut ::core::ffi::c_void, unix_seconds: i64) -> i32,
+    >,
+}
+#[allow(clippy::unnecessary_operation, clippy::identity_op)]
+const _: () = {
+    ["Size of JSHostHooks"][::core::mem::size_of::<JSHostHooks>() - 12usize];
+    ["Alignment of JSHostHooks"][::core::mem::align_of::<JSHostHooks>() - 4usize];
+    ["Offset of field: JSHostHooks::date_now_us"]
+        [::core::mem::offset_of!(JSHostHooks, date_now_us) - 0usize];
+    ["Offset of field: JSHostHooks::hrtime_ns"]
+        [::core::mem::offset_of!(JSHostHooks, hrtime_ns) - 4usize];
+    ["Offset of field: JSHostHooks::timezone_offset_seconds"]
+        [::core::mem::offset_of!(JSHostHooks, timezone_offset_seconds) - 8usize];
+};
+unsafe extern "C" {
+    pub fn JS_SetHostHooks(
+        rt: *mut JSRuntime,
+        hooks: *const JSHostHooks,
+        opaque: *mut ::core::ffi::c_void,
+    );
+}
 unsafe extern "C" {
     pub fn JS_AddRuntimeFinalizer(
         rt: *mut JSRuntime,
