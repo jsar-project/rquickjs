@@ -180,6 +180,12 @@ impl AsyncRuntime {
         }
     }
 
+    /// Replace the runtime's [time sources](super::HostHooks) before creating contexts.
+    /// Pass `HostHooks::default()` to restore platform defaults.
+    pub async fn set_host_hooks(&self, hooks: super::HostHooks) {
+        self.inner.lock().await.runtime.set_host_hooks(hooks);
+    }
+
     /// Set a closure which is called when a promise is created, resolved, or chained.
     #[inline]
     pub async fn set_promise_hook(&self, tracker: Option<PromiseHook>) {
@@ -439,6 +445,17 @@ mod test {
         ctx.async_with(async |ctx|{
             let res: i32 = ctx.eval("1 + 1").unwrap();
             assert_eq!(res,2i32);
+        }).await;
+    });
+
+    async_test_case!(host_hooks => (rt,ctx){
+        rt.set_host_hooks(runtime::HostHooks {
+            timezone_offset_seconds: Some(Box::new(|s| if s < 0 { 3600 } else { 7200 })),
+            ..Default::default()
+        }).await;
+        ctx.with(|ctx| {
+            assert_eq!(ctx.eval::<i32, _>("new Date(-1).getTimezoneOffset()").unwrap(), -60);
+            assert_eq!(ctx.eval::<i32, _>("new Date(0).getTimezoneOffset()").unwrap(), -120);
         }).await;
     });
 

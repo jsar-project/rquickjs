@@ -2,6 +2,7 @@
 
 mod base;
 mod exotic;
+mod host_hooks;
 pub(crate) mod opaque;
 pub(crate) mod raw;
 mod userdata;
@@ -17,6 +18,7 @@ pub use spawner::DriveFuture;
 
 use alloc::boxed::Box;
 pub use base::{Runtime, WeakRuntime};
+pub use host_hooks::HostHooks;
 pub use userdata::{UserDataError, UserDataGuard};
 
 #[cfg(all(feature = "futures", feature = "parallel"))]

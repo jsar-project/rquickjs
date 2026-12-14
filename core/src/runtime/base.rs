@@ -64,6 +64,12 @@ impl Runtime {
         WeakRuntime(Ref::downgrade(&self.inner))
     }
 
+    /// Replace the runtime's [time sources](super::HostHooks) before creating contexts.
+    /// Pass `HostHooks::default()` to restore platform defaults.
+    pub fn set_host_hooks(&self, hooks: super::HostHooks) {
+        self.inner.lock().set_host_hooks(hooks);
+    }
+
     /// Set a closure which is called when a promise is created, resolved, or chained.
     #[inline]
     pub fn set_promise_hook(&self, tracker: Option<PromiseHook>) {
